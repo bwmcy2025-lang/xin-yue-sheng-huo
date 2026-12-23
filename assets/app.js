@@ -4,7 +4,18 @@ const GAS_URL = 'https://script.google.com/macros/s/AKfycbzCBWl0gznAd5KAHKOgQigw
 
 // 課程資料：新增課程時，複製一筆物件並修改內容即可。
 // 範例：{ id: '2027-01-07', title: '五感體驗・手作香氛', date: '2027-01-07', time: '09:30–11:30', location: '待公布', fee: '福智好友優惠價', capacity: 20 }
-const COURSES = [];
+const COURSES = [
+  {
+    id: '2026-12-27-dulishan-hiking',
+    title: '獨立山步道健行（初級）',
+    date: '2026-12-27',
+    time: '07:20–13:00',
+    location: '永光（07:20 集合）',
+    fee: '免費',
+    description: '08:10 抵達樟腦寮車站、獨立山步道、11:00 抵達奉天岩休息用餐、13:00 回程。自備飲用水與午餐。',
+    mapUrl: 'https://maps.app.goo.gl/Qba7Fw7E6TyVuq2f8',
+  },
+];
 
 const homeView = document.getElementById('home-view');
 const registerView = document.getElementById('register-view');
@@ -63,6 +74,8 @@ function renderCourseList() {
       <div>
         <h3>${course.title}</h3>
         <p>${course.date} ${course.time || ''}${course.location ? `｜${course.location}` : ''}${course.fee ? `｜${course.fee}` : ''}</p>
+        ${course.description ? `<p>${course.description}</p>` : ''}
+        ${course.mapUrl ? `<p><a href="${course.mapUrl}" target="_blank" rel="noopener">查看地圖</a></p>` : ''}
       </div>
       <a class="button primary" href="#register?course=${encodeURIComponent(course.id)}">立即報名</a>
     </article>
