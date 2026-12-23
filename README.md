@@ -1,12 +1,12 @@
 # 心悅生活｜一頁式網站前端
 
-溫馨療癒風格的一頁式網站，包含課程行事曆與報名表單。點「立即報名」會進入報名頁面，送出後透過 Google Apps Script（GAS）寫入 Google 試算表「心悅生活報名名單」。
+溫馨療癒風格的一頁式網站，包含近期活動與報名表單。點「立即報名」會進入報名頁面，送出後透過 Google Apps Script（GAS）寫入 Google 試算表「心悅生活報名名單」。
 
 ## 檔案結構
 
 - `index.html`：首頁與報名頁（以 `#register` 切換）
 - `assets/styles.css`：奶油米白、鼠尾草綠、陶土橘與金色的水彩療癒風格
-- `assets/app.js`：課程行事曆、報名表單邏輯與 GAS 串接設定
+- `assets/app.js`：近期活動、報名表單邏輯與 GAS 串接設定
 - `gas/Code.gs`：Google Apps Script 後端程式（部署在試算表的 Apps Script 專案）
 
 ## 新增課程
