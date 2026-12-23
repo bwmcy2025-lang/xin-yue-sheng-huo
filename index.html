@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>心悅生活｜職人手作・自然療癒・生活美學</title>
+  <meta name="description" content="每週四上午，特邀專業職人陪伴大家展開五感體驗，身心放鬆、重拾喜悅。">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home">心悅生活</a>
+    <nav>
+      <a href="#about">關於我們</a>
+      <a href="#calendar">課程行事曆</a>
+      <a class="nav-cta" href="#register">立即報名</a>
+    </nav>
+  </header>
+
+  <main id="home-view">
+    <section class="hero" id="home">
+      <div class="hero-card">
+        <p class="eyebrow">職人手作｜自然療癒｜生活美學</p>
+        <h1>心悅生活</h1>
+        <p class="hero-text">
+          每週四上午，特邀專業職人陪伴大家<br>
+          展開五感體驗，喚醒視覺／聽覺／嗅覺／味覺／觸覺<br>
+          身心放鬆、重拾喜悅！
+        </p>
+        <p class="hero-note">專屬福智好友的超值回饋</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#register">立即報名</a>
+          <a class="button ghost" href="#calendar">查看課程行事曆</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <h2>用五感，回到生活的喜悅</h2>
+      <div class="senses">
+        <article><span>視覺</span><p>看見色彩與手作之美</p></article>
+        <article><span>聽覺</span><p>聆聽自然與內心的聲音</p></article>
+        <article><span>嗅覺</span><p>以香氣安頓身心</p></article>
+        <article><span>味覺</span><p>品味生活的溫暖滋味</p></article>
+        <article><span>觸覺</span><p>用雙手感受材質與溫度</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="calendar">
+      <div class="section-heading">
+        <h2>課程行事曆</h2>
+        <div class="month-controls">
+          <button type="button" id="prev-month" aria-label="上一個月">‹</button>
+          <strong id="calendar-title"></strong>
+          <button type="button" id="next-month" aria-label="下一個月">›</button>
+        </div>
+      </div>
+      <div class="calendar" id="calendar-grid" aria-live="polite"></div>
+      <div class="course-list" id="course-list"></div>
+    </section>
+  </main>
+
+  <main id="register-view" hidden>
+    <section class="section register-section">
+      <a class="back-link" href="#home">← 回到首頁</a>
+      <h2>課程報名</h2>
+      <p class="steps">選擇課程 → 填寫資料 → 完成報名</p>
+
+      <form id="registration-form" novalidate>
+        <label>
+          選擇課程
+          <select name="course" id="course-select" required>
+            <option value="">請選擇想報名的課程</option>
+          </select>
+        </label>
+
+        <div class="form-grid">
+          <label>
+            姓名
+            <input name="name" autocomplete="name" required placeholder="請輸入姓名">
+          </label>
+          <label>
+            聯絡電話
+            <input name="phone" type="tel" autocomplete="tel" required placeholder="09xx-xxx-xxx">
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" autocomplete="email" placeholder="name@example.com">
+          </label>
+          <label>
+            參加人數
+            <input name="participants" type="number" min="1" max="10" value="1" required>
+          </label>
+        </div>
+
+        <label class="checkbox">
+          <input name="isFriend" type="checkbox" value="是">
+          我是福智好友
+        </label>
+
+        <label>
+          備註
+          <textarea name="note" rows="4" placeholder="有任何想告訴我們的事，都可以寫在這裡"></textarea>
+        </label>
+
+        <label class="checkbox">
+          <input name="consent" type="checkbox" required>
+          我同意主辦單位以電話或 Email 與我聯絡報名事宜
+        </label>
+
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        <button class="button primary submit" type="submit" id="submit-button">送出報名</button>
+      </form>
+
+      <div class="success-card" id="success-card" hidden>
+        <h3>報名成功 🌿</h3>
+        <p id="success-summary"></p>
+        <a class="button ghost" href="#home">回到首頁</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>心悅生活｜職人手作・自然療癒・生活美學</p>
+    <p>歡迎轉發報名資訊</p>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
