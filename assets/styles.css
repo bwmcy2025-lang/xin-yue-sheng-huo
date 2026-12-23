@@ -109,7 +109,8 @@ input:focus, select:focus, textarea:focus { outline: 3px solid rgba(125,155,138,
 .submit { justify-self: center; min-width: 220px; }
 .success-card { text-align: center; margin-top: 1.5rem; }
 
-footer { text-align: center; padding: 3rem 1rem; color: #8a7259; }
+footer { text-align: center; padding: 2rem 1rem; color: #8a7259; line-height: 1.5; }
+footer p { margin: 0; }
 
 @media (max-width: 640px) {
   nav a:not(.nav-cta) { display: none; }
