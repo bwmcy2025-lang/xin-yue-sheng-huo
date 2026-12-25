@@ -44,38 +44,60 @@ function showView() {
   }
 }
 
+// 報名截止：活動日前 2 日（含當日 23:59）。截止後主頁面下架活動宣傳，只保留日曆紀錄。
+function registrationDeadline(course) {
+  const deadline = new Date(`${course.date}T23:59:59`);
+  deadline.setDate(deadline.getDate() - 2);
+  return deadline;
+}
+function isRegistrationOpen(course) {
+  return new Date() <= registrationDeadline(course);
+}
+function deadlineLabel(course) {
+  const d = registrationDeadline(course);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
 function courseLabel(course) {
   return `${course.date} ${course.time || ''}｜${course.title}`.trim();
 }
 
 function renderCourseOptions() {
   courseSelect.innerHTML = '<option value="">請選擇想報名的課程</option>';
-  COURSES.forEach((course) => {
+  COURSES.filter(isRegistrationOpen).forEach((course) => {
     const option = document.createElement('option');
     option.value = course.id;
     option.textContent = courseLabel(course);
     courseSelect.appendChild(option);
   });
-  if (COURSES.length === 0) {
+  if (COURSES.filter(isRegistrationOpen).length === 0) {
     const option = document.createElement('option');
-    option.value = '課程即將公布';
-    option.textContent = '課程即將公布（先登記意願）';
+    option.value = '';
+    option.textContent = '目前沒有開放報名的活動';
+    option.disabled = true;
     courseSelect.appendChild(option);
   }
 }
 
 function renderCourseList() {
+  const openCourses = COURSES.filter(isRegistrationOpen);
+  if (openCourses.length === 0) {
+    // 報名截止後下架主頁面活動宣傳，只保留日曆紀錄。
+    courseList.innerHTML = '';
+    return;
+  }
   if (COURSES.length === 0) {
     courseList.innerHTML = '<div class="empty-courses">課程即將公布，敬請期待 🌿<br>你也可以先點「立即報名」登記意願，我們會再與你聯絡。</div>';
     return;
   }
-  courseList.innerHTML = COURSES.map((course) => `
+  courseList.innerHTML = openCourses.map((course) => `
     <article class="course-card">
       <div>
         <h3>${course.title}</h3>
         <p>${course.date} ${course.time || ''}${course.location ? `｜${course.location}` : ''}${course.fee ? `｜${course.fee}` : ''}</p>
         ${course.description ? `<p>${course.description}</p>` : ''}
         ${course.mapUrl ? `<p><a href="${course.mapUrl}" target="_blank" rel="noopener">查看地圖</a></p>` : ''}
+        <p>報名截止：${deadlineLabel(course)}</p>
       </div>
       <a class="button primary" href="#register?course=${encodeURIComponent(course.id)}">立即報名</a>
     </article>
@@ -104,7 +126,7 @@ function renderCalendar() {
   calendarGrid.querySelectorAll('.has-course').forEach((cell) => {
     cell.addEventListener('click', () => {
       const course = COURSES.find((item) => item.date === cell.dataset.date);
-      if (course) location.hash = `#register?course=${encodeURIComponent(course.id)}`;
+      if (course && isRegistrationOpen(course)) location.hash = `#register?course=${encodeURIComponent(course.id)}`;
     });
   });
 }
@@ -131,6 +153,10 @@ form.addEventListener('submit', async (event) => {
 
   const data = Object.fromEntries(new FormData(form).entries());
   const selected = COURSES.find((course) => course.id === data.course);
+  if (selected && !isRegistrationOpen(selected)) {
+    formMessage.textContent = '此活動報名已截止（活動日前 2 日截止）。';
+    return;
+  }
   const payload = {
     course: selected ? courseLabel(selected) : data.course,
     name: data.name,
