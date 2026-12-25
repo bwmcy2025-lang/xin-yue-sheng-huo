@@ -39,7 +39,16 @@ function showView() {
   if (isRegister) {
     const params = new URLSearchParams(location.hash.split('?')[1] || '');
     const courseId = params.get('course');
-    if (courseId) courseSelect.value = courseId;
+    if (courseId) {
+      const target = COURSES.find((course) => course.id === courseId);
+      if (target && isRegistrationOpen(target)) {
+        courseSelect.value = courseId;
+      } else if (target) {
+        // 已截止報名的活動不留在 #register 頁面。
+        courseSelect.value = '';
+        formMessage.textContent = '此活動報名已截止（活動日前 2 日截止）。';
+      }
+    }
     window.scrollTo({ top: 0 });
   }
 }
