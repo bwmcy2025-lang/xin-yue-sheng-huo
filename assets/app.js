@@ -15,6 +15,33 @@ const COURSES = [
     description: '08:10 抵達樟腦寮車站、獨立山步道、11:00 抵達奉天岩休息用餐、13:00 回程。自備飲用水與午餐。',
     mapUrl: 'https://maps.app.goo.gl/Qba7Fw7E6TyVuq2f8',
   },
+  {
+    id: '2027-01-14-jelly-flower',
+    title: '藝術果凍花（初級）',
+    date: '2027-01-14',
+    time: '09:30–11:30',
+    location: '斗六市慶生路6號3-3教室',
+    fee: '材料費100元',
+    description: '講師：賴青玉。酌收材料費100元。',
+  },
+  {
+    id: '2027-01-21-jelly-flower',
+    title: '藝術果凍花（初級）',
+    date: '2027-01-21',
+    time: '09:30–11:30',
+    location: '斗六市慶生路6號3-3教室',
+    fee: '材料費100元',
+    description: '講師：賴青玉。酌收材料費100元。',
+  },
+  {
+    id: '2027-03-04-jelly-flower',
+    title: '藝術果凍花（初級）',
+    date: '2027-03-04',
+    time: '09:30–11:30',
+    location: '斗六市慶生路6號3-3教室',
+    fee: '材料費100元',
+    description: '講師：賴青玉。酌收材料費100元。',
+  },
 ];
 
 const homeView = document.getElementById('home-view');
