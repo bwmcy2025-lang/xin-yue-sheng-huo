@@ -108,6 +108,34 @@ const COURSES = [
     description: '拼布體驗共兩堂：3/18、3/25，報名一次即可。',
     calendarOnly: true,
   },
+  {
+    id: '2027-04-01-coffee',
+    title: '咖啡養生',
+    shortTitle: '咖啡養生',
+    date: '2027-04-01',
+    time: '上午9:30',
+  },
+  {
+    id: '2027-04-15-puer-tea',
+    title: '講茶-普洱',
+    shortTitle: '講茶-普洱',
+    date: '2027-04-15',
+    time: '上午9:30',
+  },
+  {
+    id: '2027-04-22-leeren',
+    title: '里仁好物',
+    shortTitle: '里仁好物',
+    date: '2027-04-22',
+    time: '上午9:30',
+  },
+  {
+    id: '2027-04-29-jelly-flower',
+    title: '藝術果凍花',
+    shortTitle: '藝術果凍花',
+    date: '2027-04-29',
+    time: '上午9:30',
+  },
 ];
 
 const homeView = document.getElementById('home-view');
