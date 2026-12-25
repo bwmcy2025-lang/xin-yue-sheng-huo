@@ -91,6 +91,23 @@ const COURSES = [
     date: '2027-02-25',
     time: '上午9:30',
   },
+  {
+    id: '2027-03-18-patchwork',
+    title: '拼布體驗（3/18、3/25）',
+    shortTitle: '拼布體驗',
+    date: '2027-03-18',
+    time: '上午9:30',
+    description: '拼布體驗共兩堂：3/18、3/25，報名一次即可。',
+  },
+  {
+    id: '2027-03-25-patchwork-calendar',
+    title: '拼布體驗（3/18、3/25）',
+    shortTitle: '拼布體驗',
+    date: '2027-03-25',
+    time: '上午9:30',
+    description: '拼布體驗共兩堂：3/18、3/25，報名一次即可。',
+    calendarOnly: true,
+  },
 ];
 
 const homeView = document.getElementById('home-view');
@@ -149,13 +166,13 @@ function courseLabel(course) {
 
 function renderCourseOptions() {
   courseSelect.innerHTML = '<option value="">請選擇想報名的課程</option>';
-  COURSES.filter(isRegistrationOpen).forEach((course) => {
+  COURSES.filter((course) => isRegistrationOpen(course) && !course.calendarOnly).forEach((course) => {
     const option = document.createElement('option');
     option.value = course.id;
     option.textContent = courseLabel(course);
     courseSelect.appendChild(option);
   });
-  if (COURSES.filter(isRegistrationOpen).length === 0) {
+  if (COURSES.filter((course) => isRegistrationOpen(course) && !course.calendarOnly).length === 0) {
     const option = document.createElement('option');
     option.value = '';
     option.textContent = '目前沒有開放報名的活動';
@@ -191,7 +208,7 @@ function renderCalendar() {
   calendarGrid.querySelectorAll('.has-course').forEach((cell) => {
     cell.addEventListener('click', () => {
       const course = COURSES.find((item) => item.date === cell.dataset.date);
-      if (course && isRegistrationOpen(course)) location.hash = `#register?course=${encodeURIComponent(course.id)}`;
+      if (course && isRegistrationOpen(course)) location.hash = `#register?course=${encodeURIComponent(course.calendarOnly ? '2027-03-18-patchwork' : course.id)}`;
     });
   });
 }
