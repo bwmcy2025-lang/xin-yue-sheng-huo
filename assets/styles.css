@@ -115,8 +115,7 @@ footer p { margin: 0; }
 @media (max-width: 640px) {
   nav a:not(.nav-cta) { display: none; }
   .calendar .day { min-height: 3.8rem; padding: .35rem; font-size: .85rem; }
-  .calendar .course-dot { display: none; }
-  .calendar .day.has-course::after { content: "●"; display: block; color: var(--clay); }
+  .calendar .course-dot { display: block; font-size: .62rem; line-height: 1.25; word-break: break-all; }
 }
 
 .video-section { text-align: center; }

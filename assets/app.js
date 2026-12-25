@@ -8,6 +8,7 @@ const COURSES = [
   {
     id: '2026-12-27-dulishan-hiking',
     title: '獨立山步道健行（初級）',
+    shortTitle: '獨立山健行',
     date: '2026-12-27',
     time: '07:20–13:00',
     location: '永光（07:20 集合）',
@@ -18,6 +19,7 @@ const COURSES = [
   {
     id: '2027-01-14-jelly-flower',
     title: '藝術果凍花（初級）',
+    shortTitle: '藝術果凍花',
     date: '2027-01-14',
     time: '09:30–11:30',
     location: '斗六市慶生路6號3-3教室',
@@ -27,6 +29,7 @@ const COURSES = [
   {
     id: '2027-01-21-jelly-flower',
     title: '藝術果凍花（初級）',
+    shortTitle: '藝術果凍花',
     date: '2027-01-21',
     time: '09:30–11:30',
     location: '斗六市慶生路6號3-3教室',
@@ -36,6 +39,7 @@ const COURSES = [
   {
     id: '2027-03-04-jelly-flower',
     title: '藝術果凍花（初級）',
+    shortTitle: '藝術果凍花',
     date: '2027-03-04',
     time: '09:30–11:30',
     location: '斗六市慶生路6號3-3教室',
@@ -134,7 +138,7 @@ function renderCalendar() {
   for (let day = 1; day <= daysInMonth; day += 1) {
     const dateText = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
     const dayCourses = COURSES.filter((course) => course.date === dateText);
-    const courseHtml = dayCourses.map((course) => `<span class="course-dot">${course.title}</span>`).join('');
+    const courseHtml = dayCourses.map((course) => `<span class="course-dot">● ${course.shortTitle || course.title}</span>`).join('');
     html += `<div class="day${dayCourses.length ? ' has-course' : ''}" data-date="${dateText}">${day}${courseHtml}</div>`;
   }
   calendarGrid.innerHTML = html;
