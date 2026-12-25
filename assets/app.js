@@ -80,28 +80,8 @@ function renderCourseOptions() {
 }
 
 function renderCourseList() {
-  const openCourses = COURSES.filter(isRegistrationOpen);
-  if (openCourses.length === 0) {
-    // 報名截止後下架主頁面活動宣傳，只保留日曆紀錄。
-    courseList.innerHTML = '';
-    return;
-  }
-  if (COURSES.length === 0) {
-    courseList.innerHTML = '<div class="empty-courses">課程即將公布，敬請期待 🌿<br>你也可以先點「立即報名」登記意願，我們會再與你聯絡。</div>';
-    return;
-  }
-  courseList.innerHTML = openCourses.map((course) => `
-    <article class="course-card">
-      <div>
-        <h3>${course.title}</h3>
-        <p>${course.date} ${course.time || ''}${course.location ? `｜${course.location}` : ''}${course.fee ? `｜${course.fee}` : ''}</p>
-        ${course.description ? `<p>${course.description}</p>` : ''}
-        ${course.mapUrl ? `<p><a href="${course.mapUrl}" target="_blank" rel="noopener">查看地圖</a></p>` : ''}
-        <p>報名截止：${deadlineLabel(course)}</p>
-      </div>
-      <a class="button primary" href="#register?course=${encodeURIComponent(course.id)}">立即報名</a>
-    </article>
-  `).join('');
+  // 主頁面不放活動宣傳，只保留日曆紀錄。
+  courseList.innerHTML = '';
 }
 
 function renderCalendar() {
