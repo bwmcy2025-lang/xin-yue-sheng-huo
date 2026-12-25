@@ -46,6 +46,30 @@ const COURSES = [
     fee: '材料費100元',
     description: '講師：賴青玉。酌收材料費100元。',
   },
+  {
+    id: '2027-02-11-essential-oil',
+    title: '精油理療',
+    shortTitle: '精油理療',
+    date: '2027-02-11',
+    time: '09:30–11:30',
+    description: '講師：蔡秀梅。',
+  },
+  {
+    id: '2027-03-11-essential-oil',
+    title: '精油理療',
+    shortTitle: '精油理療',
+    date: '2027-03-11',
+    time: '09:30–11:30',
+    description: '講師：蔡秀梅。',
+  },
+  {
+    id: '2027-04-08-essential-oil',
+    title: '精油理療',
+    shortTitle: '精油理療',
+    date: '2027-04-08',
+    time: '09:30–11:30',
+    description: '講師：蔡秀梅。',
+  },
 ];
 
 const homeView = document.getElementById('home-view');
