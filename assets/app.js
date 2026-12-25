@@ -3,7 +3,7 @@
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbzCBWl0gznAd5KAHKOgQigwyJPmLjcxKsp4negpXVHQ_JkMcS4gmdSAk9FlYOWjV9Uv/exec';
 
 // 課程資料：新增課程時，複製一筆物件並修改內容即可。
-// 範例：{ id: '2027-01-07', title: '五感體驗・手作香氛', date: '2027-01-07', time: '09:30–11:30', location: '待公布', fee: '福智好友優惠價', capacity: 20 }
+// 範例：{ id: '2027-01-07', title: '五感體驗・手作香氛', date: '2027-01-07', time: '上午9:30', location: '待公布', fee: '福智好友優惠價', capacity: 20 }
 const COURSES = [
   {
     id: '2026-12-27-dulishan-hiking',
@@ -21,7 +21,7 @@ const COURSES = [
     title: '藝術果凍花（初級）',
     shortTitle: '藝術果凍花',
     date: '2027-01-14',
-    time: '09:30–11:30',
+    time: '上午9:30',
     location: '斗六市慶生路6號3-3教室',
     fee: '材料費100元',
     description: '講師：賴青玉。酌收材料費100元。',
@@ -31,7 +31,7 @@ const COURSES = [
     title: '藝術果凍花（初級）',
     shortTitle: '藝術果凍花',
     date: '2027-01-21',
-    time: '09:30–11:30',
+    time: '上午9:30',
     location: '斗六市慶生路6號3-3教室',
     fee: '材料費100元',
     description: '講師：賴青玉。酌收材料費100元。',
@@ -41,7 +41,7 @@ const COURSES = [
     title: '藝術果凍花（初級）',
     shortTitle: '藝術果凍花',
     date: '2027-03-04',
-    time: '09:30–11:30',
+    time: '上午9:30',
     location: '斗六市慶生路6號3-3教室',
     fee: '材料費100元',
     description: '講師：賴青玉。酌收材料費100元。',
@@ -51,7 +51,7 @@ const COURSES = [
     title: '精油理療',
     shortTitle: '精油理療',
     date: '2027-02-11',
-    time: '09:30–11:30',
+    time: '上午9:30',
     description: '講師：蔡秀梅。',
   },
   {
@@ -59,7 +59,7 @@ const COURSES = [
     title: '精油理療',
     shortTitle: '精油理療',
     date: '2027-03-11',
-    time: '09:30–11:30',
+    time: '上午9:30',
     description: '講師：蔡秀梅。',
   },
   {
@@ -67,8 +67,29 @@ const COURSES = [
     title: '精油理療',
     shortTitle: '精油理療',
     date: '2027-04-08',
-    time: '09:30–11:30',
+    time: '上午9:30',
     description: '講師：蔡秀梅。',
+  },
+  {
+    id: '2027-01-28-spring-flower',
+    title: '春節花藝',
+    shortTitle: '春節花藝',
+    date: '2027-01-28',
+    time: '上午9:30',
+  },
+  {
+    id: '2027-02-18-butter-tea',
+    title: '講茶-酥油茶',
+    shortTitle: '講茶-酥油茶',
+    date: '2027-02-18',
+    time: '上午9:30',
+  },
+  {
+    id: '2027-02-25-coffee',
+    title: '咖啡養生',
+    shortTitle: '咖啡養生',
+    date: '2027-02-25',
+    time: '上午9:30',
   },
 ];
 
