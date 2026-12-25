@@ -7,7 +7,7 @@ const GAS_URL = 'https://script.google.com/macros/s/AKfycbzCBWl0gznAd5KAHKOgQigw
 const COURSES = [
   {
     id: '2026-12-27-dulishan-hiking',
-    title: '獨立山步道健行（初級）',
+    title: '獨立山步道健行',
     shortTitle: '獨立山健行',
     date: '2026-12-27',
     time: '07:20–13:00',
@@ -18,7 +18,7 @@ const COURSES = [
   },
   {
     id: '2027-01-14-jelly-flower',
-    title: '藝術果凍花（初級）',
+    title: '藝術果凍花',
     shortTitle: '藝術果凍花',
     date: '2027-01-14',
     time: '上午9:30',
@@ -28,7 +28,7 @@ const COURSES = [
   },
   {
     id: '2027-01-21-jelly-flower',
-    title: '藝術果凍花（初級）',
+    title: '藝術果凍花',
     shortTitle: '藝術果凍花',
     date: '2027-01-21',
     time: '上午9:30',
@@ -38,7 +38,7 @@ const COURSES = [
   },
   {
     id: '2027-03-04-jelly-flower',
-    title: '藝術果凍花（初級）',
+    title: '藝術果凍花',
     shortTitle: '藝術果凍花',
     date: '2027-03-04',
     time: '上午9:30',
@@ -93,19 +93,19 @@ const COURSES = [
   },
   {
     id: '2027-03-18-patchwork',
-    title: '拼布體驗（3/18、3/25）',
-    shortTitle: '拼布體驗',
+    title: '拼布手作（3/18、3/25）',
+    shortTitle: '拼布手作',
     date: '2027-03-18',
     time: '上午9:30',
-    description: '拼布體驗共兩堂：3/18、3/25，報名一次即可。',
+    description: '拼布手作共兩堂：3/18、3/25，報名一次即可。',
   },
   {
     id: '2027-03-25-patchwork-calendar',
-    title: '拼布體驗（3/18、3/25）',
-    shortTitle: '拼布體驗',
+    title: '拼布手作（3/18、3/25）',
+    shortTitle: '拼布手作',
     date: '2027-03-25',
     time: '上午9:30',
-    description: '拼布體驗共兩堂：3/18、3/25，報名一次即可。',
+    description: '拼布手作共兩堂：3/18、3/25，報名一次即可。',
     calendarOnly: true,
   },
   {
