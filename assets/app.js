@@ -150,6 +150,9 @@ const submitButton = document.getElementById('submit-button');
 const successCard = document.getElementById('success-card');
 const successSummary = document.getElementById('success-summary');
 
+const CAPACITY = 8;
+let registrationCounts = {};
+let countsLoaded = false;
 let visibleMonth = new Date();
 visibleMonth.setDate(1);
 
@@ -171,6 +174,7 @@ function showView() {
       }
     }
     window.scrollTo({ top: 0 });
+    refreshCounts();
   }
 }
 
@@ -192,12 +196,39 @@ function courseLabel(course) {
   return `${course.date} ${course.time || ''}｜${course.title}`.trim();
 }
 
+function remainingSeats(course) {
+  return Math.max(0, CAPACITY - (registrationCounts[courseLabel(course)] || 0));
+}
+async function refreshCounts() {
+  try {
+    const res = await fetch(`${GAS_URL}?action=counts`, { cache: 'no-store' });
+    const data = await res.json();
+    if (data && data.ok) { registrationCounts = data.counts || {}; countsLoaded = true; }
+  } catch (e) { /* 讀不到時先顯示上限，送出前會再檢查 */ }
+  const current = courseSelect.value;
+  renderCourseOptions();
+  if (current) courseSelect.value = current;
+  updateParticipantsMax();
+}
+function updateParticipantsMax() {
+  const input = form.querySelector('input[name="participants"]');
+  const selected = COURSES.find((course) => course.id === courseSelect.value);
+  if (input && selected) {
+    const remain = remainingSeats(selected);
+    input.max = String(Math.max(1, remain));
+    if (Number(input.value) > remain && remain > 0) input.value = String(remain);
+  }
+}
 function renderCourseOptions() {
   courseSelect.innerHTML = '<option value="">請選擇想報名的課程</option>';
   COURSES.filter((course) => isRegistrationOpen(course) && !course.calendarOnly).forEach((course) => {
     const option = document.createElement('option');
     option.value = course.id;
-    option.textContent = courseLabel(course);
+    const remain = remainingSeats(course);
+    option.textContent = countsLoaded
+      ? `${courseLabel(course)}｜上限${CAPACITY}位，剩下${remain}位${remain === 0 ? '（已額滿）' : ''}`
+      : `${courseLabel(course)}｜上限${CAPACITY}位`;
+    option.disabled = countsLoaded && remain === 0;
     courseSelect.appendChild(option);
   });
   if (COURSES.filter((course) => isRegistrationOpen(course) && !course.calendarOnly).length === 0) {
@@ -263,6 +294,11 @@ form.addEventListener('submit', async (event) => {
 
   const data = Object.fromEntries(new FormData(form).entries());
   const selected = COURSES.find((course) => course.id === data.course);
+  await refreshCounts();
+  if (selected && remainingSeats(selected) < Number(data.participants || 1)) {
+    formMessage.textContent = `此課程剩下 ${remainingSeats(selected)} 位，請調整報名人數或選擇其他課程。`;
+    return;
+  }
   if (selected && !isRegistrationOpen(selected)) {
     formMessage.textContent = '此活動報名已截止（活動日前 2 日截止）。';
     return;
@@ -291,6 +327,7 @@ form.addEventListener('submit', async (event) => {
     });
     form.hidden = true;
     successCard.hidden = false;
+    refreshCounts();
     successSummary.textContent = `${payload.name}，你已報名「${payload.course}」，共 ${payload.participants} 人。我們會再與你聯絡確認，期待與你相見。`;
   } catch (error) {
     formMessage.textContent = '送出時發生問題，請檢查網路後再試一次。';
@@ -301,6 +338,8 @@ form.addEventListener('submit', async (event) => {
 });
 
 window.addEventListener('hashchange', showView);
+courseSelect.addEventListener('change', updateParticipantsMax);
+setInterval(() => { if (location.hash.startsWith('#register')) refreshCounts(); }, 30000);
 renderCourseOptions();
 renderCourseList();
 renderCalendar();

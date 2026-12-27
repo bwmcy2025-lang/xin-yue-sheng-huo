@@ -11,9 +11,28 @@
 
 const SHEET_NAME = '報名名單';
 const HEADERS = ['報名時間', '課程', '姓名', '聯絡電話', 'Email', '報名人數', '備註', '來源', '原始資料'];
+const CAPACITY = 8;
 
-function doGet() {
+function doGet(e) {
+  if (e && e.parameter && e.parameter.action === 'counts') {
+    return jsonOutput({ ok: true, capacity: CAPACITY, counts: registrationCounts_() });
+  }
   return jsonOutput({ ok: true, message: '心悅生活報名服務運作中' });
+}
+
+function registrationCounts_() {
+  const sheet = getOrCreateSheet_();
+  const counts = {};
+  if (sheet.getLastRow() < 2) return counts;
+  const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, HEADERS.length).getValues();
+  rows.forEach(function(row) {
+    const course = String(row[1] || '').trim();
+    const name = String(row[2] || '');
+    if (!course || course.indexOf('測試') !== -1 || name.indexOf('測試') !== -1) return;
+    const people = Number(row[5]) || 1;
+    counts[course] = (counts[course] || 0) + people;
+  });
+  return counts;
 }
 
 function doPost(e) {
@@ -23,6 +42,12 @@ function doPost(e) {
   try {
     const data = parseRequest_(e);
     const sheet = getOrCreateSheet_();
+    const courseName = pick_(data, ['course', 'courseName', '課程', '報名課程']);
+    const people = Number(pick_(data, ['participants', 'people', 'count', '報名人數', '人數'])) || 1;
+    const already = registrationCounts_()[courseName] || 0;
+    if (courseName && already + people > CAPACITY) {
+      return jsonOutput({ ok: false, full: true, remaining: Math.max(0, CAPACITY - already), message: '此課程名額不足，剩下 ' + Math.max(0, CAPACITY - already) + ' 位。' });
+    }
 
     sheet.appendRow([
       new Date(),
