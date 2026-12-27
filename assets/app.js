@@ -226,8 +226,8 @@ function renderCourseOptions() {
     option.value = course.id;
     const remain = remainingSeats(course);
     option.textContent = countsLoaded
-      ? `${courseLabel(course)}｜上限${CAPACITY}位，剩下${remain}位${remain === 0 ? '（已額滿）' : ''}`
-      : `${courseLabel(course)}｜上限${CAPACITY}位`;
+      ? `${courseLabel(course)}｜剩下${remain}位${remain === 0 ? '（已額滿）' : ''}`
+      : courseLabel(course);
     option.disabled = countsLoaded && remain === 0;
     courseSelect.appendChild(option);
   });
