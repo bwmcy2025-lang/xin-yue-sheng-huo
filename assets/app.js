@@ -213,6 +213,17 @@ async function refreshCounts() {
 function updateParticipantsMax() {
   const input = form.querySelector('input[name="participants"]');
   const selected = COURSES.find((course) => course.id === courseSelect.value);
+  const remainingEl = document.getElementById('remaining-seats');
+  if (remainingEl) {
+    if (selected && countsLoaded) {
+      const remain = remainingSeats(selected);
+      remainingEl.textContent = remain === 0 ? '（已額滿）' : `（還剩 ${remain} 位）`;
+      remainingEl.hidden = false;
+    } else {
+      remainingEl.textContent = '';
+      remainingEl.hidden = true;
+    }
+  }
   if (input && selected) {
     const remain = remainingSeats(selected);
     input.max = String(Math.max(1, remain));
@@ -225,9 +236,7 @@ function renderCourseOptions() {
     const option = document.createElement('option');
     option.value = course.id;
     const remain = remainingSeats(course);
-    option.textContent = countsLoaded
-      ? `${courseLabel(course)}｜剩下${remain}位${remain === 0 ? '（已額滿）' : ''}`
-      : courseLabel(course);
+    option.textContent = courseLabel(course);
     option.disabled = countsLoaded && remain === 0;
     courseSelect.appendChild(option);
   });
