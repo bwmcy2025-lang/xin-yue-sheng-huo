@@ -122,3 +122,18 @@ footer p { margin: 0; }
 .video-frame { max-width: 520px; margin: 0 auto; aspect-ratio: 1 / 1; border-radius: 20px; overflow: hidden; box-shadow: 0 12px 32px rgba(90, 65, 40, .18); background: #000; }
 .video-frame iframe, .video-frame video { width: 100%; height: 100%; border: 0; display: block; object-fit: cover; }
 .remaining-seats { color: var(--clay); font-weight: 700; font-size: .9rem; }
+
+.carousel-section { padding-top: .5rem; }
+.carousel { overflow: hidden; border-radius: 1.2rem; }
+.carousel-track { display: flex; transition: transform .45s ease; touch-action: pan-y; }
+.carousel-slide { min-width: 100%; aspect-ratio: 16/9; border: 0; cursor: pointer; position: relative; background: linear-gradient(rgba(60,45,30,.25), rgba(60,45,30,.45)), url('og-preview.jpg') center/cover; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; padding: 1rem; }
+.carousel-slide .slide-emoji { font-size: 2.4rem; }
+.carousel-slide .slide-title { font-size: 1.8rem; font-weight: 800; text-shadow: 0 2px 8px rgba(0,0,0,.45); }
+.carousel-slide .slide-date { font-size: 1rem; font-weight: 700; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+.carousel-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: .6rem; }
+.carousel-controls button { border: 0; background: none; font-size: 1.8rem; color: var(--clay); cursor: pointer; padding: .2rem .6rem; }
+.carousel-dots { display: flex; gap: .45rem; }
+.carousel-dots span { width: 1.4rem; height: .22rem; border-radius: 1rem; background: #ddd2c2; }
+.carousel-dots span.active { background: var(--clay); }
+.course-intro-card { background: #fffaf2; border-radius: 1.2rem; padding: 1.4rem; }
+.course-intro-card h2 { margin-top: 0; }

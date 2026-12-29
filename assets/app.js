@@ -149,6 +149,7 @@ const formMessage = document.getElementById('form-message');
 const submitButton = document.getElementById('submit-button');
 const successCard = document.getElementById('success-card');
 const successSummary = document.getElementById('success-summary');
+const courseView = document.getElementById('course-view');
 
 const CAPACITY = 8;
 let registrationCounts = {};
@@ -158,8 +159,11 @@ visibleMonth.setDate(1);
 
 function showView() {
   const isRegister = location.hash.startsWith('#register');
-  homeView.hidden = isRegister;
+  const isCourse = location.hash.startsWith('#course');
+  homeView.hidden = isRegister || isCourse;
   registerView.hidden = !isRegister;
+  courseView.hidden = !isCourse;
+  if (isCourse) { renderCourseIntro(); window.scrollTo({ top: 0 }); }
   if (isRegister) {
     const params = new URLSearchParams(location.hash.split('?')[1] || '');
     const courseId = params.get('course');
@@ -346,10 +350,74 @@ form.addEventListener('submit', async (event) => {
   }
 });
 
+
+const SLIDE_EMOJI = { '藝術果凍花': '🌸', '春節花藝': '🧧', '精油理療': '🌿', '講茶-酥油茶': '🍵', '講茶-普洱': '🍵', '咖啡養生': '☕', '拼布手作（3/18、3/25）': '🧵', '里仁好物': '🛍️' };
+const INTRO_TEXT = {
+  '藝術果凍花': '沒做過也沒關係，這堂專為初學者設計。跟著老師一步一步把透明果凍變成一朵朵盛開的花，療癒又好玩，成品還能帶回家和家人分享。',
+  '春節花藝': '用花藝迎接新年，為家裡添一份喜氣與祝福。',
+  '精油理療': '認識精油的香氣與日常保健，讓身心慢慢放鬆下來。',
+  '講茶-酥油茶': '一杯酥油茶，認識茶文化裡的溫暖與故事。',
+  '講茶-普洱': '品一杯普洱，聊聊茶的歲月與滋味。',
+  '咖啡養生': '手沖一杯咖啡，認識咖啡與養生的日常搭配。',
+  '拼布手作（3/18、3/25）': '一針一線拼出屬於自己的布作，兩堂課完成一件作品，報名一次即可。',
+  '里仁好物': '認識里仁的好物，把安心與健康帶回日常餐桌。',
+};
+function slideCourses() {
+  const seen = new Set(); const list = [];
+  COURSES.filter((c) => isRegistrationOpen(c) && !c.calendarOnly)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .forEach((c) => { if (!seen.has(c.title)) { seen.add(c.title); list.push(c); } });
+  return list;
+}
+let carouselIndex = 0;
+function renderCarousel() {
+  const track = document.getElementById('carousel-track');
+  const dots = document.getElementById('carousel-dots');
+  const slides = slideCourses();
+  track.innerHTML = slides.map((c) => `<button type="button" class="carousel-slide" data-course="${c.id}"><span class="slide-emoji">${SLIDE_EMOJI[c.title] || '🌿'}</span><span class="slide-title">${c.shortTitle || c.title}</span><span class="slide-date">${c.date} ${c.time || ''}</span></button>`).join('');
+  dots.innerHTML = slides.map((_, i) => `<span class="${i === carouselIndex ? 'active' : ''}"></span>`).join('');
+  track.style.transform = `translateX(-${carouselIndex * 100}%)`;
+  track.querySelectorAll('.carousel-slide').forEach((el) => el.addEventListener('click', () => { location.hash = `#course?id=${encodeURIComponent(el.dataset.course)}`; }));
+}
+function moveCarousel(dir) {
+  const n = slideCourses().length; if (!n) return;
+  carouselIndex = (carouselIndex + dir + n) % n; renderCarousel();
+}
+document.getElementById('carousel-prev').addEventListener('click', () => moveCarousel(-1));
+document.getElementById('carousel-next').addEventListener('click', () => moveCarousel(1));
+let touchStartX = null;
+const carouselEl = document.getElementById('carousel');
+carouselEl.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+carouselEl.addEventListener('touchend', (e) => {
+  if (touchStartX === null) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(dx) > 40) moveCarousel(dx < 0 ? 1 : -1);
+  touchStartX = null;
+}, { passive: true });
+setInterval(() => { if (!homeView.hidden) moveCarousel(1); }, 5000);
+function renderCourseIntro() {
+  const params = new URLSearchParams(location.hash.split('?')[1] || '');
+  const course = COURSES.find((c) => c.id === params.get('id'));
+  const box = document.getElementById('course-intro');
+  if (!course) { box.innerHTML = '<p>找不到這堂課程。</p>'; return; }
+  const sameTitle = COURSES.filter((c) => c.title === course.title && !c.calendarOnly);
+  box.innerHTML = `<div class="course-intro-card">
+    <p style="font-size:2.6rem;margin:0">${SLIDE_EMOJI[course.title] || '🌿'}</p>
+    <h2>${course.title}</h2>
+    <p>${INTRO_TEXT[course.title] || course.description || ''}</p>
+    ${course.description ? `<p>${course.description}</p>` : ''}
+    <p>📅 ${sameTitle.map((c) => c.date).join('、')} ${course.time || ''}</p>
+    ${course.location ? `<p>📍 ${course.location}</p>` : ''}
+    ${course.fee ? `<p>💰 ${course.fee}</p>` : ''}
+    <p><a class="button primary" href="#register?course=${encodeURIComponent(course.id)}">立即報名</a></p>
+  </div>`;
+}
+
 window.addEventListener('hashchange', showView);
 courseSelect.addEventListener('change', updateParticipantsMax);
 setInterval(() => { if (location.hash.startsWith('#register')) refreshCounts(); }, 30000);
 renderCourseOptions();
 renderCourseList();
 renderCalendar();
+renderCarousel();
 showView();

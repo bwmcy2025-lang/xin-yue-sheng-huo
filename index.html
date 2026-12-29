@@ -47,10 +47,27 @@
       <div class="calendar" id="calendar-grid" aria-live="polite"></div>
       <div class="course-list" id="course-list"></div>
     </section>
+    <section class="section carousel-section" id="course-carousel">
+      <div class="carousel" id="carousel">
+        <div class="carousel-track" id="carousel-track"></div>
+      </div>
+      <div class="carousel-controls">
+        <button type="button" id="carousel-prev" aria-label="上一張">‹</button>
+        <div class="carousel-dots" id="carousel-dots"></div>
+        <button type="button" id="carousel-next" aria-label="下一張">›</button>
+      </div>
+    </section>
     <section class="section video-section" id="video">
       <div class="video-frame">
         <video src="https://bwmcy2025-lang.github.io/xin-yue-sheng-huo/assets/xin-yue-video.mp4" controls playsinline preload="metadata"></video>
       </div>
+    </section>
+  </main>
+
+  <main id="course-view" hidden>
+    <section class="section register-section">
+      <a class="back-link" href="#home">← 回到首頁</a>
+      <div id="course-intro"></div>
     </section>
   </main>
 
