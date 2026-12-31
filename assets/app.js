@@ -17,16 +17,6 @@ const COURSES = [
     mapUrl: 'https://maps.app.goo.gl/Qba7Fw7E6TyVuq2f8',
   },
   {
-    id: '2027-01-14-jelly-flower',
-    title: '藝術果凍花',
-    shortTitle: '藝術果凍花',
-    date: '2027-01-14',
-    time: '上午9:30',
-    location: '斗六市慶生路6號3-3教室',
-    fee: '材料費100元',
-    description: '講師：賴青玉。酌收材料費100元。',
-  },
-  {
     id: '2027-01-21-jelly-flower',
     title: '藝術果凍花',
     shortTitle: '藝術果凍花',
@@ -69,13 +59,6 @@ const COURSES = [
     date: '2027-04-08',
     time: '上午9:30',
     description: '講師：蔡秀梅。',
-  },
-  {
-    id: '2027-01-28-spring-flower',
-    title: '春節花藝',
-    shortTitle: '春節花藝',
-    date: '2027-01-28',
-    time: '上午9:30',
   },
   {
     id: '2027-02-18-butter-tea',
@@ -135,6 +118,16 @@ const COURSES = [
     shortTitle: '藝術果凍花',
     date: '2027-04-29',
     time: '上午9:30',
+  },
+  {
+    id: '2027-01-28-jelly-flower',
+    title: '藝術果凍花',
+    shortTitle: '藝術果凍花',
+    date: '2027-01-28',
+    time: '上午9:30',
+    location: '斗六市慶生路6號3-3教室',
+    fee: '材料費100元',
+    description: '講師：賴青玉。酌收材料費100元。',
   },
 ];
 
