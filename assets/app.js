@@ -178,6 +178,10 @@ function deadlineLabel(course) {
 function courseLabel(course) {
   return `${course.date} ${course.time || ''}｜${course.title}`.trim();
 }
+function courseDisplayLabel(course) {
+  const d = course.date.slice(5).replace('-', '/');
+  return `${d} ${course.time || ''}｜${course.title}`.trim();
+}
 
 function remainingSeats(course) {
   return Math.max(0, CAPACITY - (registrationCounts[courseLabel(course)] || 0));
@@ -215,11 +219,11 @@ function updateParticipantsMax() {
 }
 function renderCourseOptions() {
   courseSelect.innerHTML = '<option value="">請選擇想報名的課程</option>';
-  COURSES.filter((course) => isRegistrationOpen(course) && !course.calendarOnly).forEach((course) => {
+  COURSES.filter((course) => isRegistrationOpen(course) && !course.calendarOnly).sort((a, b) => a.date.localeCompare(b.date)).forEach((course) => {
     const option = document.createElement('option');
     option.value = course.id;
     const remain = remainingSeats(course);
-    option.textContent = courseLabel(course);
+    option.textContent = courseDisplayLabel(course);
     option.disabled = countsLoaded && remain === 0;
     courseSelect.appendChild(option);
   });
