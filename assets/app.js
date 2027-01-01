@@ -61,13 +61,6 @@ const COURSES = [
     description: '講師：蔡秀梅。',
   },
   {
-    id: '2027-02-18-butter-tea',
-    title: '講茶-酥油茶',
-    shortTitle: '講茶-酥油茶',
-    date: '2027-02-18',
-    time: '上午9:30',
-  },
-  {
     id: '2027-02-25-coffee',
     title: '咖啡養生',
     shortTitle: '咖啡養生',
@@ -96,13 +89,6 @@ const COURSES = [
     title: '咖啡養生',
     shortTitle: '咖啡養生',
     date: '2027-04-01',
-    time: '上午9:30',
-  },
-  {
-    id: '2027-04-15-puer-tea',
-    title: '講茶-普洱',
-    shortTitle: '講茶-普洱',
-    date: '2027-04-15',
     time: '上午9:30',
   },
   {
