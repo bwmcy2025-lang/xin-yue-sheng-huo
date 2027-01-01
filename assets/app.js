@@ -367,7 +367,7 @@ function renderCarousel() {
   const track = document.getElementById('carousel-track');
   const dots = document.getElementById('carousel-dots');
   const slides = slideCourses();
-  track.innerHTML = slides.map((c) => `<button type="button" class="carousel-slide" data-course="${c.id}"><span class="slide-emoji">${SLIDE_EMOJI[c.title] || '🌿'}</span><span class="slide-title">${c.shortTitle || c.title}</span><span class="slide-date">${c.date} ${c.time || ''}</span></button>`).join('');
+  track.innerHTML = slides.map((c) => `<button type="button" class="carousel-slide" data-course="${c.id}"${c.title === '藝術果凍花' ? ' style="background-image:linear-gradient(rgba(60,45,30,.15),rgba(60,45,30,.35)),url(https://cy2027.vercel.app/assets/jelly-flower.jpg)"' : ''}><span class="slide-emoji">${SLIDE_EMOJI[c.title] || '🌿'}</span><span class="slide-title">${c.shortTitle || c.title}</span><span class="slide-date">${c.date} ${c.time || ''}</span></button>`).join('');
   dots.innerHTML = slides.map((_, i) => `<span class="${i === carouselIndex ? 'active' : ''}"></span>`).join('');
   track.style.transform = `translateX(-${carouselIndex * 100}%)`;
   track.querySelectorAll('.carousel-slide').forEach((el) => el.addEventListener('click', () => { location.hash = `#course?id=${encodeURIComponent(el.dataset.course)}`; }));
@@ -395,7 +395,7 @@ function renderCourseIntro() {
   if (!course) { box.innerHTML = '<p>找不到這堂課程。</p>'; return; }
   const sameTitle = COURSES.filter((c) => c.title === course.title && !c.calendarOnly);
   box.innerHTML = `<div class="course-intro-card">
-    <p style="font-size:2.6rem;margin:0">${SLIDE_EMOJI[course.title] || '🌿'}</p>
+    ${course.title === '藝術果凍花' ? '<img src="https://cy2027.vercel.app/assets/jelly-flower.jpg" alt="藝術果凍花" style="width:100%;border-radius:1rem">' : `<p style="font-size:2.6rem;margin:0">${SLIDE_EMOJI[course.title] || '🌿'}</p>`}
     <h2>${course.title}</h2>
     <p>${INTRO_TEXT[course.title] || course.description || ''}</p>
     ${course.description ? `<p>${course.description}</p>` : ''}
