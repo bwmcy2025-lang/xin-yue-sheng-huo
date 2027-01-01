@@ -299,6 +299,10 @@ form.addEventListener('submit', async (event) => {
   }
 
   const data = Object.fromEntries(new FormData(form).entries());
+  if (!String(data.phone || '').trim() && !String(data.lineId || '').trim()) {
+    formMessage.textContent = '請填寫聯絡電話或 Line ID，擇一填寫即可。';
+    return;
+  }
   const selected = COURSES.find((course) => course.id === data.course);
   await refreshCounts();
   if (selected && remainingSeats(selected) < Number(data.participants || 1)) {
@@ -312,10 +316,11 @@ form.addEventListener('submit', async (event) => {
   const payload = {
     course: selected ? courseLabel(selected) : data.course,
     name: data.name,
-    phone: data.phone,
-    email: data.email || '',
+    phone: data.phone || '',
+    lineId: data.lineId || '',
+    email: data.lineId || '',
     participants: data.participants,
-    note: [data.isFriend ? '福智好友' : '', data.note || ''].filter(Boolean).join('｜'),
+    note: [data.friendStatus || '', data.note || ''].filter(Boolean).join('｜'),
     source: '心悅生活網站（GitHub 前端）',
     submittedAt: new Date().toISOString(),
   };

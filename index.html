@@ -92,11 +92,11 @@
           </label>
           <label>
             聯絡電話
-            <input name="phone" type="tel" autocomplete="tel" required placeholder="09xx-xxx-xxx">
+            <input name="phone" type="tel" autocomplete="tel" placeholder="09xx-xxx-xxx">
           </label>
           <label>
-            Email
-            <input name="email" type="email" autocomplete="email" placeholder="name@example.com">
+            Line ID
+            <input name="lineId" autocomplete="off" placeholder="請輸入 Line ID">
           </label>
           <label>
             參加人數 <span id="remaining-seats" class="remaining-seats" hidden></span>
@@ -105,9 +105,14 @@
         </div>
 
         <label class="checkbox">
-          <input name="isFriend" type="checkbox" value="是">
+          <input name="friendStatus" type="radio" value="我是福智好友">
           我是福智好友
         </label>
+        <label class="checkbox">
+          <input name="friendStatus" type="radio" value="未參加過福智活動">
+          未參加過福智活動
+        </label>
+        <p class="form-hint">聯絡電話與 Line ID 擇一填寫即可。</p>
 
         <label>
           備註
@@ -116,7 +121,7 @@
 
         <label class="checkbox">
           <input name="consent" type="checkbox" required>
-          我同意主辦單位以電話或 Email 與我聯絡報名事宜
+          我同意主辦單位以電話或 Line 與我聯絡報名事宜
         </label>
 
         <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
