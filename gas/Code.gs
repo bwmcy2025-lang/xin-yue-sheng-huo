@@ -10,8 +10,8 @@
  */
 
 const SHEET_NAME = '報名名單';
-const HEADERS = ['報名時間', '課程', '姓名', '聯絡電話', 'Email', '報名人數', '備註', '來源', '原始資料'];
-const CAPACITY = 8;
+const HEADERS = ['報名時間', '課程', '姓名', '聯絡電話', 'Line ID', '報名人數', '備註', '來源', '原始資料'];
+const CAPACITY = 999999; // 已取消報名人數名額上限
 
 function doGet(e) {
   if (e && e.parameter && e.parameter.action === 'counts') {
@@ -44,6 +44,11 @@ function doPost(e) {
     const sheet = getOrCreateSheet_();
     const courseName = pick_(data, ['course', 'courseName', '課程', '報名課程']);
     const people = Number(pick_(data, ['participants', 'people', 'count', '報名人數', '人數'])) || 1;
+    const phoneValue = String(pick_(data, ['phone', 'tel', '聯絡電話', '電話']) || '').trim();
+    const lineValue = String(pick_(data, ['lineId', 'line', 'Line ID', 'email', 'Email']) || '').trim();
+    if (!phoneValue && !lineValue) {
+      return jsonOutput({ ok: false, message: '請填寫聯絡電話或 Line ID，擇一填寫即可。' });
+    }
     const already = registrationCounts_()[courseName] || 0;
     if (courseName && already + people > CAPACITY) {
       return jsonOutput({ ok: false, full: true, remaining: Math.max(0, CAPACITY - already), message: '此課程名額不足，剩下 ' + Math.max(0, CAPACITY - already) + ' 位。' });
@@ -54,7 +59,7 @@ function doPost(e) {
       pick_(data, ['course', 'courseName', '課程', '報名課程']),
       pick_(data, ['name', '姓名']),
       pick_(data, ['phone', 'tel', '聯絡電話', '電話']),
-      pick_(data, ['email', 'Email', '電子郵件']),
+      pick_(data, ['lineId', 'line', 'Line ID', 'email', 'Email']),
       pick_(data, ['participants', 'people', 'count', '報名人數', '人數']),
       pick_(data, ['note', 'notes', 'message', '備註']),
       pick_(data, ['source', '來源']) || '心悅生活網站',
