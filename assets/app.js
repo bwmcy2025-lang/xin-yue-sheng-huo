@@ -374,7 +374,7 @@ form.addEventListener('submit', async (event) => {
 });
 
 
-const CARD_IMAGES = { '藝術果凍花': 'jelly-flower.jpg', '咖啡養生': 'coffee.jpg', '拼布手作（3/18、3/25）': 'patchwork.jpg', '精油理療': 'essential-oil.jpg', '蔬食煮藝': 'veggie.jpg' };
+const CARD_IMAGES = { '藝術果凍花': 'jelly-flower.jpg', '咖啡養生': 'coffee.jpg', '拼布手作（3/18、3/25）': 'patchwork.jpg', '精油理療': 'essential-oil.jpg\n\n講師：蔡秀梅\n自在身心靈經絡調理工作室負責人\n社會工作師\n教育部乙級芳療應用師\n韓國KDCA協會調香師\n康復協會芳療頭部理療師\n香港耳針學會耳穴健管師\n德國萊茵機構認證康復理療師\n衛福部延緩失智計畫模組指導員\n世中聯植物精油療法專業委員會精油康復理療師\n瑞典摩爾摩治療中心溝通分析T101、T202結業', '蔬食煮藝': 'veggie.jpg' };
 const SLIDE_EMOJI = { '藝術果凍花': '🌸', '春節花藝': '🧧', '精油理療': '🌿', '講茶-酥油茶': '🍵', '講茶-普洱': '🍵', '咖啡養生': '☕', '拼布手作（3/18、3/25）': '🧵', '蔬食煮藝': '🥬' };
 const INTRO_TEXT = {
   '藝術果凍花': '專為初學者設計，跟著老師一步一步把透明果凍，變成一朵朵盛開的花，療癒又好吃，成品還能帶回家和家人分享。\n\n講師：賴青玉（2026臺北國際廚藝賽-果凍花銀牌）\n四堂課分別學習四種技法。',
