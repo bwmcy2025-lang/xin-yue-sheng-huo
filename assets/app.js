@@ -263,6 +263,15 @@ function renderCourseList() {
 }
 
 function renderCalendar() {
+  const now = new Date();
+  const currentMonthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+  if (visibleMonth < currentMonthStart) visibleMonth = new Date(currentMonthStart);
+  const prevBtn = document.getElementById('prev-month');
+  if (prevBtn) {
+    const atCurrent = visibleMonth.getFullYear() === now.getFullYear() && visibleMonth.getMonth() === now.getMonth();
+    prevBtn.disabled = atCurrent;
+    prevBtn.style.opacity = atCurrent ? '0.3' : '';
+  }
   const year = visibleMonth.getFullYear();
   const month = visibleMonth.getMonth();
   calendarTitle.textContent = `${year} 年 ${month + 1} 月`;
@@ -290,6 +299,8 @@ function renderCalendar() {
 }
 
 document.getElementById('prev-month').addEventListener('click', () => {
+  const now = new Date();
+  if (visibleMonth.getFullYear() === now.getFullYear() && visibleMonth.getMonth() === now.getMonth()) return;
   visibleMonth.setMonth(visibleMonth.getMonth() - 1);
   renderCalendar();
 });
