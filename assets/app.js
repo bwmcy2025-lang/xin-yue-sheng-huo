@@ -122,6 +122,9 @@ const COURSES = [
     date: '2027-01-14',
     time: '上午9:30',
   },
+  { id: '2027-01-09-longgong-waterfall', title: '龍宮瀑布', shortTitle: '龍宮瀑布', date: '2027-01-09', calendarOnly: true },
+  { id: '2027-01-23-xitou-qilianfeng', title: '溪頭七聯峰', shortTitle: '溪頭七聯峰', date: '2027-01-23', calendarOnly: true },
+  { id: '2027-01-24-xitou-park', title: '溪頭遊樂區', shortTitle: '溪頭遊樂區', date: '2027-01-24', calendarOnly: true },
 ];
 
 const homeView = document.getElementById('home-view');
