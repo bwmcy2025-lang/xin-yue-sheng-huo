@@ -154,7 +154,7 @@ const successCard = document.getElementById('success-card');
 const successSummary = document.getElementById('success-summary');
 const courseView = document.getElementById('course-view');
 
-const CAPACITY = 8;
+const CAPACITY = Infinity; // 已取消報名人數名額上限
 let registrationCounts = {};
 let countsLoaded = false;
 let visibleMonth = new Date();
@@ -225,17 +225,8 @@ function updateParticipantsMax() {
   const input = form.querySelector('input[name="participants"]');
   const selected = COURSES.find((course) => course.id === courseSelect.value);
   const remainingEl = document.getElementById('remaining-seats');
-  if (remainingEl) {
-    if (selected && countsLoaded) {
-      const remain = remainingSeats(selected);
-      remainingEl.textContent = remain === 0 ? '（已額滿）' : `（還剩 ${remain} 位）`;
-      remainingEl.hidden = false;
-    } else {
-      remainingEl.textContent = '';
-      remainingEl.hidden = true;
-    }
-  }
-  if (input && selected) {
+  if (remainingEl) { remainingEl.textContent=''; remainingEl.hidden=true; }
+  if (false && input && selected) {
     const remain = remainingSeats(selected);
     input.max = String(Math.max(1, remain));
     if (Number(input.value) > remain && remain > 0) input.value = String(remain);
@@ -248,7 +239,7 @@ function renderCourseOptions() {
     option.value = course.id;
     const remain = remainingSeats(course);
     option.textContent = courseDisplayLabel(course);
-    option.disabled = countsLoaded && remain === 0;
+    option.disabled = false;
     courseSelect.appendChild(option);
   });
   if (COURSES.filter((course) => isRegistrationOpen(course) && !course.calendarOnly).length === 0) {
@@ -330,10 +321,6 @@ form.addEventListener('submit', async (event) => {
   }
   const selected = COURSES.find((course) => course.id === data.course);
   await refreshCounts();
-  if (selected && remainingSeats(selected) < Number(data.participants || 1)) {
-    formMessage.textContent = `此課程剩下 ${remainingSeats(selected)} 位，請調整報名人數或選擇其他課程。`;
-    return;
-  }
   if (selected && !isRegistrationOpen(selected)) {
     formMessage.textContent = '此活動報名已截止（活動日前 2 日截止）。';
     return;
