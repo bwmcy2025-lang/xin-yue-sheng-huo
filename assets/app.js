@@ -136,6 +136,7 @@ const COURSES = [
   { id: '2027-03-27-yunjia-eight-peaks', title: '雲嘉八連峰', shortTitle: '雲嘉八連峰', date: '2027-03-27', calendarOnly: true },
   { id: '2027-04-11-songbailing', title: '松柏嶺', shortTitle: '松柏嶺', date: '2027-04-11', calendarOnly: true },
   { id: '2027-04-24-tataka', title: '塔塔加', shortTitle: '塔塔加', date: '2027-04-24', calendarOnly: true },
+  { id: '2027-01-07-video-editing', title: '影音剪輯', shortTitle: '影音剪輯', date: '2027-01-07', calendarOnly: true },
 ];
 
 const homeView = document.getElementById('home-view');
