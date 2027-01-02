@@ -130,6 +130,12 @@ const COURSES = [
   { id: '2027-01-23-xitou-qilianfeng', title: '溪頭七連峰', shortTitle: '溪頭七連峰', date: '2027-01-23', calendarOnly: true },
   { id: '2027-01-24-xitou-park', title: '溪頭遊樂區', shortTitle: '溪頭遊樂區', date: '2027-01-24', calendarOnly: true },
   { id: '2027-02-18-butter-tea', title: '酥油茶', shortTitle: '酥油茶', date: '2027-02-18', calendarOnly: true },
+  { id: '2027-02-13-puli-guanyin-waterfall', title: '埔里觀音瀑布', shortTitle: '埔里觀音瀑布', date: '2027-02-13', calendarOnly: true },
+  { id: '2027-02-27-observatory-traverse', title: '天文台縱走', shortTitle: '天文台縱走', date: '2027-02-27', calendarOnly: true },
+  { id: '2027-03-14-linnei-longguomai', title: '林內龍過脈', shortTitle: '林內龍過脈', date: '2027-03-14', calendarOnly: true },
+  { id: '2027-03-27-yunjia-eight-peaks', title: '雲嘉八連峰', shortTitle: '雲嘉八連峰', date: '2027-03-27', calendarOnly: true },
+  { id: '2027-04-11-songbailing', title: '松柏嶺', shortTitle: '松柏嶺', date: '2027-04-11', calendarOnly: true },
+  { id: '2027-04-24-tataka', title: '塔塔加', shortTitle: '塔塔加', date: '2027-04-24', calendarOnly: true },
 ];
 
 const homeView = document.getElementById('home-view');
