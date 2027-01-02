@@ -426,7 +426,7 @@ function renderCourseIntro() {
     ${CARD_IMAGES[course.title] ? `<img src="https://cy2027.vercel.app/assets/${CARD_IMAGES[course.title]}" alt="${course.title}" style="width:100%;border-radius:1rem">` : `<p style="font-size:2.6rem;margin:0">${SLIDE_EMOJI[course.title] || '🌿'}</p>`}
     <h2>${course.title}</h2>
     <p>${INTRO_TEXT[course.title] || course.description || ''}</p>
-    ${course.description ? `<p>${course.description}</p>` : ''}
+    ${course.description && course.description !== INTRO_TEXT[course.title] ? `<p>${course.description}</p>` : ''}
     <p>📅 ${sameTitle.map((c) => c.date).join('、')} ${course.time || ''}</p>
     ${course.location ? `<p>📍 ${course.location}</p>` : ''}
     ${course.fee ? `<p>💰 ${course.fee}</p>` : ''}
