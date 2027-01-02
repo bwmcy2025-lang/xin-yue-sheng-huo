@@ -85,10 +85,10 @@ const COURSES = [
     calendarOnly: true,
   },
   {
-    id: '2027-04-01-coffee',
+    id: '2027-04-15-coffee',
     title: '咖啡養生',
     shortTitle: '咖啡養生',
-    date: '2027-04-01',
+    date: '2027-04-15',
     time: '上午9:30',
   },
   {
