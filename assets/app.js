@@ -128,7 +128,6 @@ const COURSES = [
   },
   { id: '2027-01-09-youcheliao-trail', title: '油車寮步道', shortTitle: '油車寮步道', date: '2027-01-09', calendarOnly: true },
   { id: '2027-01-23-xitou-qilianfeng', title: '溪頭七連峰', shortTitle: '溪頭七連峰', date: '2027-01-23', calendarOnly: true },
-  { id: '2027-01-24-xitou-park', title: '溪頭遊樂區', shortTitle: '溪頭遊樂區', date: '2027-01-24', calendarOnly: true },
   { id: '2027-02-18-butter-tea', title: '酥油茶', shortTitle: '酥油茶', date: '2027-02-18', calendarOnly: true },
   { id: '2027-02-13-puli-guanyin-waterfall', title: '埔里觀音瀑布', shortTitle: '埔里觀音瀑布', date: '2027-02-13', calendarOnly: true },
   { id: '2027-02-27-observatory-traverse', title: '天文台縱走', shortTitle: '天文台縱走', date: '2027-02-27', calendarOnly: true },
