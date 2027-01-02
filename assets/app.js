@@ -346,7 +346,7 @@ form.addEventListener('submit', async (event) => {
 });
 
 
-const CARD_IMAGES = { '藝術果凍花': 'jelly-flower.jpg', '咖啡養生': 'coffee.jpg', '拼布手作（3/18、3/25）': 'patchwork.jpg', '精油理療': 'essential-oil.jpg' };
+const CARD_IMAGES = { '藝術果凍花': 'jelly-flower.jpg', '咖啡養生': 'coffee.jpg', '拼布手作（3/18、3/25）': 'patchwork.jpg', '精油理療': 'essential-oil.jpg', '蔬食煮藝': 'veggie.jpg' };
 const SLIDE_EMOJI = { '藝術果凍花': '🌸', '春節花藝': '🧧', '精油理療': '🌿', '講茶-酥油茶': '🍵', '講茶-普洱': '🍵', '咖啡養生': '☕', '拼布手作（3/18、3/25）': '🧵', '蔬食煮藝': '🥬' };
 const INTRO_TEXT = {
   '藝術果凍花': '沒做過也沒關係，這堂專為初學者設計。跟著老師一步一步把透明果凍變成一朵朵盛開的花，療癒又好玩，成品還能帶回家和家人分享。',
