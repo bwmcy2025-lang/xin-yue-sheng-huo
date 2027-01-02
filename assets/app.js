@@ -371,7 +371,16 @@ form.addEventListener('submit', async (event) => {
 });
 
 
-const CARD_IMAGES = { '藝術果凍花': 'jelly-flower.jpg', '咖啡養生': 'coffee.jpg', '拼布手作（3/18、3/25）': 'patchwork.jpg', '精油理療': 'essential-oil.jpg', '蔬食煮藝': 'veggie.jpg' };
+const CARD_IMAGES = { '藝術果凍花': '專為初學者設計，跟著老師一步一步把透明果凍，變成一朵朵盛開的花，療癒又好吃，成品還能帶回家和家人分享。
+
+講師：賴青玉（2026臺北國際廚藝賽-果凍花銀牌）
+
+📅 日期 01-21、01-28、03-04、04-22四堂課分別學習四種技法。
+時間 上午9:30-11:00
+
+📍 斗六市慶生路6號3樓 支苑3-3教室
+
+💰 費用：免費教學。團購材料每堂課100元。', '咖啡養生': 'coffee.jpg', '拼布手作（3/18、3/25）': 'patchwork.jpg', '精油理療': 'essential-oil.jpg', '蔬食煮藝': 'veggie.jpg' };
 const SLIDE_EMOJI = { '藝術果凍花': '🌸', '春節花藝': '🧧', '精油理療': '🌿', '講茶-酥油茶': '🍵', '講茶-普洱': '🍵', '咖啡養生': '☕', '拼布手作（3/18、3/25）': '🧵', '蔬食煮藝': '🥬' };
 const INTRO_TEXT = {
   '藝術果凍花': '沒做過也沒關係，這堂專為初學者設計。跟著老師一步一步把透明果凍變成一朵朵盛開的花，療癒又好玩，成品還能帶回家和家人分享。',
@@ -425,7 +434,7 @@ function renderCourseIntro() {
   box.innerHTML = `<div class="course-intro-card">
     ${CARD_IMAGES[course.title] ? `<img src="https://cy2027.vercel.app/assets/${CARD_IMAGES[course.title]}" alt="${course.title}" style="width:100%;border-radius:1rem">` : `<p style="font-size:2.6rem;margin:0">${SLIDE_EMOJI[course.title] || '🌿'}</p>`}
     <h2>${course.title}</h2>
-    <p>${INTRO_TEXT[course.title] || course.description || ''}</p>
+    <p style="white-space:pre-line">${INTRO_TEXT[course.title] || course.description || ''}</p>
     ${course.description && course.description !== INTRO_TEXT[course.title] ? `<p>${course.description}</p>` : ''}
     <p>📅 ${sameTitle.map((c) => c.date).join('、')} ${course.time || ''}</p>
     ${course.location ? `<p>📍 ${course.location}</p>` : ''}
