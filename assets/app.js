@@ -97,7 +97,7 @@ const COURSES = [
     shortTitle: '蔬食煮藝',
     date: '2027-04-01',
     time: '10:30-11:30',
-    location: '里仁斗後店/支苑3-3教室',
+    location: '斗六市慶生路6號-里仁/雲林支苑',
     description: '🌿 顛覆傳統的蔬食盛宴！運用鮮蔬與天然香料，引出食材最極致的甘甜與層次，讓每一口都是驚豔的美味享受。',
   },
   {
@@ -123,7 +123,7 @@ const COURSES = [
     shortTitle: '蔬食煮藝',
     date: '2027-01-14',
     time: '10:30-11:30',
-    location: '里仁斗後店/支苑3-3教室',
+    location: '斗六市慶生路6號-里仁/雲林支苑',
     description: '🌿 顛覆傳統的蔬食盛宴！運用鮮蔬與天然香料，引出食材最極致的甘甜與層次，讓每一口都是驚豔的美味享受。',
   },
   { id: '2027-01-09-youcheliao-trail', title: '油車寮步道', shortTitle: '油車寮步道', date: '2027-01-09', calendarOnly: true },
@@ -421,7 +421,7 @@ function renderCourseIntro() {
   const course = COURSES.find((c) => c.id === params.get('id'));
   const box = document.getElementById('course-intro');
   if (!course) { box.innerHTML = '<p>找不到這堂課程。</p>'; return; }
-  const sameTitle = COURSES.filter((c) => c.title === course.title && !c.calendarOnly);
+  const sameTitle = COURSES.filter((c) => c.title === course.title && !c.calendarOnly).sort((a, b) => a.date.localeCompare(b.date));
   box.innerHTML = `<div class="course-intro-card">
     ${CARD_IMAGES[course.title] ? `<img src="https://cy2027.vercel.app/assets/${CARD_IMAGES[course.title]}" alt="${course.title}" style="width:100%;border-radius:1rem">` : `<p style="font-size:2.6rem;margin:0">${SLIDE_EMOJI[course.title] || '🌿'}</p>`}
     <h2>${course.title}</h2>
