@@ -101,10 +101,10 @@ const COURSES = [
     description: '🌿 顛覆傳統的蔬食盛宴！運用鮮蔬與天然香料，引出食材最極致的甘甜與層次，讓每一口都是驚豔的美味享受。',
   },
   {
-    id: '2027-04-29-jelly-flower',
+    id: '2027-04-22-jelly-flower',
     title: '藝術果凍花',
     shortTitle: '藝術果凍花',
-    date: '2027-04-29',
+    date: '2027-04-22',
     time: '上午9:30',
   },
   {
